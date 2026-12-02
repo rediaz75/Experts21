@@ -1,0 +1,30 @@
+{
+  "name": "experts21-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web chat for the Experts21 agent team. The Claude API is called only from Netlify Functions.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gen": "node scripts/build-team.mjs",
+    "build": "npm run gen && vite build",
+    "dev": "npm run gen && vite",
+    "test": "npm run gen && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@netlify/blobs": "^11.1.12",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.0.0",
+    "remark-gfm": "^4.0.0"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.1.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "js-yaml": "^4.1.0",
+    "vite": "^8.4.1"
+  }
+}

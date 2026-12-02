@@ -1,0 +1,26 @@
+# Netlify builds the expert-team web app in web/ with no extra settings in the Netlify UI.
+# The only thing to add in Netlify is the ANTHROPIC_API_KEY environment variable (and, recommended, APP_PASSWORD).
+# See web/README.md for step-by-step deploy instructions.
+
+[build]
+  base = "web"                      # run the build from web/ (paths below are relative to it)
+  command = "npm run build"         # reads ../.claude/agents, ../knowledge, ../docs at build time, then builds the React app
+  publish = "dist"
+  functions = "netlify/functions"   # the Claude API is only called from these functions
+  # Always rebuild. Without this, Netlify may skip builds when nothing under web/ changed,
+  # and the site would miss edits to .claude/agents, .claude/skills, knowledge/ or docs/.
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

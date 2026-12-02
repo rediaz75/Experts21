@@ -13,6 +13,7 @@ docs/                     Research library (market, customers, competitors, cost
 .claude/scripts/validate_team.py   Consistency checker for agents, skills, and roster
 knowledge/<agent-name>/   Per-agent documents; each agent reads its folder before answering
 deliverables/             Saved answers, memos, models (written by agents when asked)
+web/                      React + Netlify web app to chat with the team (see web/README.md; netlify.toml at root)
 ```
 
 ## How to use the team
@@ -30,6 +31,10 @@ deliverables/             Saved answers, memos, models (written by agents when a
 matching expert. Requests to add or change agents or skills go to `team-architect`.
 
 Example prompts: `docs/how-to-talk-to-your-experts.md`.
+
+**Web app:** `web/` is a browser chat for the team (sidebar of agents, one-expert chats, "Ask the whole team" via the
+orchestrator). It reads `.claude/agents`, skills, `knowledge/` and `docs/` at build time and calls the Claude API only from
+Netlify Functions (`ANTHROPIC_API_KEY` env var). Deploy steps: `web/README.md`. After changing agents, run `cd web && npm test`.
 
 ## Brains, personas, knowledge
 - **Models:** `opus` for strategy, legal, finance, risk, and coordination (10 agents); `sonnet` for most specialist work (16); `haiku` for fast lookups (2). The table is in `docs/agent-brains.md`.
