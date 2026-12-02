@@ -22,6 +22,7 @@ should be re-checked before acting on it.
 | 6 | [06-staffing.md](06-staffing.md) | Roles, Miami salary benchmarks, contractor rates, hiring sequence, employer obligations | HR, finance, operations |
 | 7 | [07-marketing.md](07-marketing.md) | Positioning, channels, local events and networks, lead magnets, sales process | Marketing, sales |
 | 8 | [08-risks.md](08-risks.md) | Biggest risks ranked, with mitigations | Every agent |
+| — | [expert-roster.md](expert-roster.md) | The 26 advisory agents, one-line job descriptions, shared skills, and an agent × skill matrix | Building the agent team |
 
 ## Key takeaways (one-page summary)
 
