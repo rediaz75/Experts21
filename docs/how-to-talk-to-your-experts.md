@@ -133,3 +133,14 @@ A full-team run calls many agents, so it's slower and uses more tokens. Save it 
 /evolve-team
 ```
 The second form (no argument) audits the team and suggests improvements without changing anything.
+
+---
+
+## 5. Troubleshooting
+
+- **The orchestrator answers alone ("no expert agent was consulted").** The orchestrator was started as a
+  background subagent, which doesn't get the Agent tool, so it can't call experts. Use `/ask-experts`, or run
+  `claude --agent orchestrator`, so it runs in the foreground with the Agent tool.
+- **Running the team non-interactively:** `claude -p "/ask-experts <question>"` works. Add
+  `--permission-mode acceptEdits` if you want it to save the answer to `deliverables/`; without it, the write is
+  refused and the answer is only returned as text.
