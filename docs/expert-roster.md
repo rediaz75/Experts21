@@ -73,7 +73,17 @@ the research in this folder (files 01–08).
 | G3 | **Sales & Partnerships Lead** | Runs the sales pipeline (discovery, audit/demo, proposal, close, retainer upsell) and builds the referral partner network. | 07, 02 |
 | G4 | **Community & Events Specialist** | Plans the agency's presence at eMerge Americas, Refresh Miami, chambers, and BNI, and runs bilingual "AI for Small Business" workshops. | 07 |
 
-**Total: 26 agents.** For a smaller first version, start with A1, B1, B5, C4, D1, E1, F3, G3. They cover
+### H. Coordinators (added when the team was built as Claude Code agents)
+
+| ID | Role | One-line job description | Primary docs |
+|---|---|---|---|
+| H1 | **Orchestrator** | Takes any question, decides which experts to bring in, has them work together (parallel briefs plus a reconciliation round), and returns one combined answer. | README, all |
+| H2 | **Team Architect (meta agent)** | Creates new agents and skills, improves existing ones, audits the team, and keeps the roster, directory, and CLAUDE.md in sync. | expert-roster |
+
+A1 (Engagement Lead) stays separate from H1: it frames the engagement, keeps the decision log, and turns
+combined answers into memos and plans, while the orchestrator handles routing and synthesis.
+
+**Total: 26 expert agents**, plus 2 coordinators (orchestrator and team-architect, below) = **28 agents**. For a smaller first version, start with A1, B1, B5, C4, D1, E1, F3, G3. They cover
 strategy, delivery, money, legal exposure, and revenue. Add the others as needed.
 
 ---
@@ -207,3 +217,87 @@ once and attach it to every agent listed.
   retainer pricing, A1 combines the answers and A2 stress-tests the result.
 - **Set up a compliance gate:** any recommendation involving outbound calling or texting, health data,
   or client personal data must pass S15 (via F3) before A1 presents it to the consultant.
+
+---
+
+## Implementation map
+
+The team is built as Claude Code project subagents and skills. See `CLAUDE.md` for how to use it.
+`python3 .claude/scripts/validate_team.py` checks that this map matches the files.
+
+### Agents
+| ID | Role | File |
+|---|---|---|
+| A1 | Engagement Lead | `.claude/agents/engagement-lead.md` |
+| A2 | Red-Team Reviewer | `.claude/agents/red-team-reviewer.md` |
+| B1 | Business Strategist | `.claude/agents/business-strategist.md` |
+| B2 | Market Research Analyst | `.claude/agents/market-research-analyst.md` |
+| B3 | Competitive Intelligence Analyst | `.claude/agents/competitive-intel-analyst.md` |
+| B4 | Vertical Industry Specialist | `.claude/agents/vertical-industry-specialist.md` |
+| B5 | Offer & Pricing Strategist | `.claude/agents/offer-pricing-strategist.md` |
+| C1 | Web Solutions Architect | `.claude/agents/web-solutions-architect.md` |
+| C2 | UX/UI Design Lead | `.claude/agents/ux-ui-design-lead.md` |
+| C3 | Accessibility (ADA/WCAG) Specialist | `.claude/agents/accessibility-specialist.md` |
+| C4 | AI Automation Architect | `.claude/agents/ai-automation-architect.md` |
+| C5 | Conversational & Voice AI Specialist | `.claude/agents/conversational-voice-ai-specialist.md` |
+| C6 | Cybersecurity & Data Privacy Engineer | `.claude/agents/security-privacy-engineer.md` |
+| D1 | Operations & Delivery Manager | `.claude/agents/operations-delivery-manager.md` |
+| D2 | Tech Stack & Vendor Manager | `.claude/agents/tech-stack-vendor-manager.md` |
+| D3 | Talent & HR Advisor | `.claude/agents/talent-hr-advisor.md` |
+| E1 | Financial Planning Advisor (Fractional CFO) | `.claude/agents/fractional-cfo.md` |
+| E2 | Tax & Accounting Advisor | `.claude/agents/tax-accounting-advisor.md` |
+| F1 | Business Formation & Licensing Advisor | `.claude/agents/formation-licensing-advisor.md` |
+| F2 | Contracts & IP Counsel | `.claude/agents/contracts-ip-counsel.md` |
+| F3 | Regulatory Compliance Counsel | `.claude/agents/regulatory-compliance-counsel.md` |
+| F4 | Risk & Insurance Manager | `.claude/agents/risk-insurance-manager.md` |
+| G1 | Brand & Marketing Strategist | `.claude/agents/brand-marketing-strategist.md` |
+| G2 | Bilingual Content & SEO Specialist | `.claude/agents/bilingual-content-seo-specialist.md` |
+| G3 | Sales & Partnerships Lead | `.claude/agents/sales-partnerships-lead.md` |
+| G4 | Community & Events Specialist | `.claude/agents/community-events-specialist.md` |
+| H1 | Orchestrator | `.claude/agents/orchestrator.md` |
+| H2 | Team Architect (meta) | `.claude/agents/team-architect.md` |
+
+### Skills
+| Skill ID | Directory |
+|---|---|
+| S01 | `.claude/skills/web-research/` |
+| S02 | `.claude/skills/research-library/` |
+| S03 | `.claude/skills/market-sizing/` |
+| S04 | `.claude/skills/competitor-tracking/` |
+| S05 | `.claude/skills/customer-personas/` |
+| S06 | `.claude/skills/strategic-frameworks/` |
+| S07 | `.claude/skills/pricing-packaging/` |
+| S08 | `.claude/skills/task-routing-synthesis/` |
+| S09 | `.claude/skills/assumption-stress-test/` |
+| S10 | `.claude/skills/financial-modeling/` |
+| S11 | `.claude/skills/labor-cost-calculator/` |
+| S12 | `.claude/skills/florida-tax-rules/` |
+| S13 | `.claude/skills/legal-research/` |
+| S14 | `.claude/skills/contract-drafting/` |
+| S15 | `.claude/skills/compliance-gate/` |
+| S16 | `.claude/skills/licensing-calendar/` |
+| S17 | `.claude/skills/risk-register/` |
+| S18 | `.claude/skills/web-architecture/` |
+| S19 | `.claude/skills/accessibility-audit/` |
+| S20 | `.claude/skills/ux-design/` |
+| S21 | `.claude/skills/workflow-automation/` |
+| S22 | `.claude/skills/llm-prompt-engineering/` |
+| S23 | `.claude/skills/voice-ai-telephony/` |
+| S24 | `.claude/skills/security-privacy-controls/` |
+| S25 | `.claude/skills/vendor-evaluation/` |
+| S26 | `.claude/skills/project-delivery/` |
+| S27 | `.claude/skills/sop-writing/` |
+| S28 | `.claude/skills/hiring-role-design/` |
+| S29 | `.claude/skills/bilingual-copywriting/` |
+| S30 | `.claude/skills/local-seo/` |
+| S31 | `.claude/skills/campaign-planning/` |
+| S32 | `.claude/skills/sales-pipeline/` |
+| S33 | `.claude/skills/lead-magnet-audits/` |
+| S34 | `.claude/skills/partnership-outreach/` |
+| — | `.claude/skills/team-directory/` (routing guide; preloaded by the orchestrator and team-architect) |
+| — | `.claude/skills/agent-skill-authoring/` (conventions; preloaded by team-architect) |
+| — | `.claude/skills/ask-experts/` (`/ask-experts <question>`: runs the orchestrator) |
+| — | `.claude/skills/evolve-team/` (`/evolve-team <change>`: runs team-architect; manual only) |
+
+Each agent's `skills:` list matches the matrix in Part 3, plus `research-library` (S02) for every expert.
+The orchestrator also preloads S08, S09, S15, and `team-directory`.
