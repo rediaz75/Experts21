@@ -9,6 +9,8 @@ Checks (based on the Claude Code subagent and skill docs):
   - skills with context: fork point at an existing agent
   - team size between 10 and 50 agents
   - every expert preloads research-library; only coordinators have the Agent tool
+  - every agent: valid model, a ## Persona with a unique first name, reads knowledge/<name>/,
+    has knowledge/<name>/README.md, and appears in docs/agent-brains.md
   - roster consistency: every expert in docs/expert-roster.md matrix has an agent file
 Exit code 1 on any error. Run from the repo root:  python3 .claude/scripts/validate_team.py
 """
@@ -73,7 +75,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, ".claude/skills/*/SKILL.md"))):
     skills[name] = fm
 
 # ---- agents ----
-agents, names = {}, set()
+agents, names, persona_names = {}, set(), set()
 for p in sorted(glob.glob(os.path.join(ROOT, ".claude/agents/*.md"))):
     fm, body = parse_frontmatter(p)
     if fm is None: continue
@@ -98,6 +100,19 @@ for p in sorted(glob.glob(os.path.join(ROOT, ".claude/agents/*.md"))):
     if name not in COORDINATORS | {"team-architect"} and "research-library" not in sk:
         errors.append(f"{p}: expert should preload research-library")
     if not body.strip(): errors.append(f"{p}: empty system prompt body")
+    if fm.get("model") not in {"opus", "sonnet", "haiku", "fable", "inherit"} and not str(fm.get("model", "")).startswith("claude-"):
+        errors.append(f"{p}: missing or invalid model (use opus/sonnet/haiku; see docs/agent-brains.md)")
+    pm = re.search(r"^- \*\*Name:\*\* ([A-Z][\w'-]+)", body, re.M)
+    if "## Persona" not in body or not pm: errors.append(f"{p}: missing ## Persona section with a Name")
+    else:
+        if pm.group(1) in persona_names: errors.append(f"{p}: persona name '{pm.group(1)}' already used")
+        persona_names.add(pm.group(1))
+    if f"knowledge/{name}/" not in body: errors.append(f"{p}: does not reference knowledge/{name}/")
+    if not os.path.exists(os.path.join(ROOT, "knowledge", name, "README.md")):
+        errors.append(f"{p}: missing knowledge/{name}/README.md")
+    brains = os.path.join(ROOT, "docs/agent-brains.md")
+    if os.path.exists(brains) and f"`{name}`" not in open(brains, encoding="utf-8").read():
+        errors.append(f"{p}: agent missing from docs/agent-brains.md")
     agents[name] = fm
 
 for s, fm in skills.items():

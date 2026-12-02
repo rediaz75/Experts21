@@ -24,6 +24,7 @@ should be re-checked before acting on it.
 | 8 | [08-risks.md](08-risks.md) | Biggest risks ranked, with mitigations | Every agent |
 | — | [expert-roster.md](expert-roster.md) | The 26 advisory agents, one-line job descriptions, shared skills, and an agent × skill matrix | Building the agent team (built in `.claude/agents` and `.claude/skills`; see `CLAUDE.md`) |
 | — | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts: team questions via the orchestrator, single-expert questions, whole-team questions | Anyone using the agents |
+| — | [agent-brains.md](agent-brains.md) | Model (opus/sonnet/haiku) chosen for each agent and why, plus each agent's name, voice and working style | Anyone using or changing the agents |
 
 ## Key takeaways (one-page summary)
 

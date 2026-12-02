@@ -82,6 +82,11 @@ prioritized fix list.
 @agent-contracts-ip-counsel Draft the IP and AI-use clauses for our Master Services Agreement.
 ```
 
+**By first name:** every agent has one (see `docs/agent-brains.md`):
+```
+Ask Simone (the CFO) whether we can afford a first hire in month 4.
+```
+
 **Plain English (Claude picks up the agent's name):**
 ```
 Have the regulatory-compliance-counsel run a compliance gate on this plan: an AI voice agent that calls

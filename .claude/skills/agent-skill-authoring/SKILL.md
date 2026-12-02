@@ -24,6 +24,9 @@ Claude Code docs (code.claude.com/docs/en/sub-agents and /skills).
 - Keep `SKILL.md` under 500 lines. Move reference material into supporting files in the skill directory and link to them.
 
 ## House style for this team
+- **Every agent sets `model:`** using the team rule: `opus` for deep strategy, legal, finance, risk, and coordination judgment; `sonnet` for most specialist work; `haiku` for fast, simple lookups (with judgment calls handed to an Opus colleague). Record the reason in `docs/agent-brains.md`.
+- **Every agent has a persona:** a unique first name, a voice, and a working style, in a `## Persona` section placed right after the intro paragraph, with the line "personality shapes tone only".
+- **Every agent reads its knowledge folder first:** a `## Before every answer: read your knowledge folder` section pointing at `knowledge/<name>/`, plus a `knowledge/<name>/README.md` listing what documents belong there.
 - **Expert agent body sections:** Role & mission · Read first (docs) · Focus · Out of scope · Working method · Collaboration · Answer format · Guardrails.
 - **Skill body sections:** purpose and when to use · procedure · output format · guardrails · facts with `docs/` references.
 - Every expert preloads `research-library`. Legal, tax, and insurance outputs carry a "verify with a licensed professional" flag.
@@ -32,7 +35,7 @@ Claude Code docs (code.claude.com/docs/en/sub-agents and /skills).
 ## Change procedure (keep everything in sync)
 1. Read the current files you'll touch and `docs/expert-roster.md`.
 2. Make the change (new or edited agent or skill).
-3. Update **all** of: `docs/expert-roster.md` (roster tables, skills tables, matrix, counts), the `team-directory` skill (agent table + routing guide), the agent's `skills:` list ↔ the skill's "Used by" in the roster, and `CLAUDE.md` (counts and tables).
+3. Update **all** of: `docs/agent-brains.md` (model, name, voice, style), `knowledge/README.md` and `knowledge/<name>/README.md`, `docs/expert-roster.md` (roster tables, skills tables, matrix, counts), the `team-directory` skill (agent table + routing guide), the agent's `skills:` list ↔ the skill's "Used by" in the roster, and `CLAUDE.md` (counts and tables).
 4. Run `python3 .claude/scripts/validate_team.py` and fix every error.
 5. Summarize what changed and why. Commit only if the user asked.
 

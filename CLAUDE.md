@@ -11,6 +11,7 @@ docs/                     Research library (market, customers, competitors, cost
 .claude/agents/           28 subagents (26 experts + orchestrator + team-architect)
 .claude/skills/<name>/    38 skills (SKILL.md each); preloaded into agents via `skills:`
 .claude/scripts/validate_team.py   Consistency checker for agents, skills, and roster
+knowledge/<agent-name>/   Per-agent documents; each agent reads its folder before answering
 deliverables/             Saved answers, memos, models (written by agents when asked)
 ```
 
@@ -29,6 +30,11 @@ deliverables/             Saved answers, memos, models (written by agents when a
 matching expert. Requests to add or change agents or skills go to `team-architect`.
 
 Example prompts: `docs/how-to-talk-to-your-experts.md`.
+
+## Brains, personas, knowledge
+- **Models:** `opus` for strategy, legal, finance, risk, and coordination (10 agents); `sonnet` for most specialist work (16); `haiku` for fast lookups (2). The table is in `docs/agent-brains.md`.
+- **Personas:** every agent has a first name, voice, and working style (e.g., Elena the orchestrator, Simone the CFO, Helena the compliance counsel). You can ask for experts by name.
+- **Knowledge folders:** drop documents only one agent needs into `knowledge/<agent-name>/` (see each folder's README). The agent reads them before every answer, and they override `docs/` on conflicts.
 
 ## How the orchestrator works
 1. Breaks the question down and picks the **fewest experts** that cover it (routing guide in the `team-directory` skill).
