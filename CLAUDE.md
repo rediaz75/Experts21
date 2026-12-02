@@ -28,6 +28,8 @@ deliverables/             Saved answers, memos, models (written by agents when a
 `orchestrator` (or `/ask-experts`) instead of answering alone. For a single-domain question, delegate to the
 matching expert. Requests to add or change agents or skills go to `team-architect`.
 
+Example prompts: `docs/how-to-talk-to-your-experts.md`.
+
 ## How the orchestrator works
 1. Breaks the question down and picks the **fewest experts** that cover it (routing guide in the `team-directory` skill).
 2. **Compliance trigger:** adds `regulatory-compliance-counsel` for outbound calls/texts, AI voice, health or
