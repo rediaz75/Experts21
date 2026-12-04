@@ -1,4 +1,4 @@
-# Experts21 web app: talk to your experts
+# Experts28 web app: talk to your experts
 
 A React chat app for the agent team in this repo.
 
