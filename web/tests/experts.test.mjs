@@ -26,7 +26,7 @@ test("roster is read from the repo with personas, models and knowledge", () => {
   }
   const elena = team.agents.find((a) => a.id === "orchestrator");
   assert.equal(elena.name, "Elena");
-  assert.ok(elena.knowledgeFiles.includes("LeadBeam-Complete-Playbook.md"));
+  assert.ok(team.agents.every((a) => Array.isArray(a.knowledgeFiles)), "every agent lists its knowledge files");
   assert.ok(!expertIds().includes("orchestrator"));
   assert.deepEqual(agentIds().sort(), team.agents.map((a) => a.id).sort());
 });
@@ -53,7 +53,7 @@ test("one expert: answers on its own model with cached library + agent prompt", 
 test("whole team: orchestrator consults experts in parallel on their own models, then combines", async () => {
   const store = memoryStore();
   mock.requests.length = 0;
-  const job = await runJob(store, { jobId: "job-team-0000000001", mode: "team", messages: [{ role: "user", content: "Should we take LeadBeam?" }] }, client());
+  const job = await runJob(store, { jobId: "job-team-0000000001", mode: "team", messages: [{ role: "user", content: "Should we launch with home services first?" }] }, client());
   assert.equal(job.status, "done", job.error);
   assert.match(job.answer, /Combined team answer/);
   assert.match(job.answer, /Answer from fractional-cfo on claude-opus-5-5/);
@@ -62,7 +62,7 @@ test("whole team: orchestrator consults experts in parallel on their own models,
 
   const orchestratorCalls = mock.requests.filter((r) => r.body.tools);
   assert.equal(orchestratorCalls.length, 2);
-  assert.match(orchestratorCalls[0].body.system[1].text, /LeadBeam/, "orchestrator sees its knowledge folder");
+  assert.match(orchestratorCalls[0].body.system[1].text, /# Your knowledge folder \(knowledge\/orchestrator\/\)/, "orchestrator sees its knowledge folder");
   const second = orchestratorCalls[1].body.messages;
   assert.equal(second.at(-2).role, "assistant");
   assert.ok(second.at(-2).content.some((b) => b.type === "thinking"), "thinking blocks are passed back unchanged");

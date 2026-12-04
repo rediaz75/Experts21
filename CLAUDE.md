@@ -1,4 +1,4 @@
-# Experts21: Expert Agent Team for a Miami Web Design + AI Automation Agency
+# Experts28: Expert Agent Team for a Miami Web Design + AI Automation Agency
 
 This project is an **advisory team of Claude Code agents** helping a consultant plan the launch of a
 web design, development & AI automation agency in Miami, Florida. The team is 26 domain experts plus

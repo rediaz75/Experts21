@@ -53,7 +53,7 @@ export async function runJob(store, { jobId, mode, agent, messages }, client = c
   } catch (err) {
     job.status = "error";
     job.error = err instanceof Anthropic.APIError ? explain(err) : String(err?.message || err);
-    console.error(`[experts21] job ${jobId} failed:`, err);
+    console.error(`[experts28] job ${jobId} failed:`, err);
   }
   await save();
   return job;

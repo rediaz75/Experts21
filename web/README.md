@@ -60,7 +60,7 @@ You need a GitHub account with access to this repo, a Netlify account (free to c
    | `APP_PASSWORD` | a password you choose | Strongly recommended. Without it the site is open to anyone with the link. |
    | `CLAUDE_EFFORT` | `low`, `medium`, `high`, `xhigh` or `max` | Optional; default `medium`. Higher means deeper answers, slower and costlier. |
 5. **Deploy.** Click **Deploy**. The build takes about a minute. The log shows a line like
-   `Experts21: 28 agents, 38 skills…` and lists `ask-background`, `health` and `job` under *Functions bundling*.
+   `Experts28: 28 agents, 38 skills…` and lists `ask-background`, `health` and `job` under *Functions bundling*.
 6. **Open the site** (the `https://<name>.netlify.app` link). Enter your `APP_PASSWORD`, pick an expert or **Ask the
    whole team**, and send a question.
    - A single expert usually answers in 15–90 seconds.

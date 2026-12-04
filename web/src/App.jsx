@@ -12,7 +12,7 @@ const orchestrator = byId[TEAM_ID];
 const STARTERS = {
   [TEAM_ID]: [
     "We can only focus on one vertical for the first 6 months: home services or med-spas. Which should we pick, what should our first offer be, and what should we charge?",
-    "Using the LeadBeam playbook in your knowledge folder: should we take this project on as written, what are the top three things to negotiate, and what should we charge?",
+    "Create our 90-day go-to-market plan to land our first 10 clients in Miami: positioning, channels and budget, bilingual content, events, referral partners, and the sales process.",
     "I have $40,000 to start. Build me a 12-month plan: setup, first hire, insurance and licenses, and runway. Flag what I must verify with a CPA or attorney.",
   ],
   default: [
@@ -84,7 +84,7 @@ function Sidebar({ selected, onSelect, pending, open }) {
   return (
     <aside className={`sidebar ${open ? "open" : ""}`}>
       <div className="brand">
-        <strong>Experts21</strong>
+        <strong>Experts28</strong>
         <span>{AGENTS.length} agents · Miami web + AI agency</span>
       </div>
       <button className={`team-card ${selected === TEAM_ID ? "active" : ""}`} onClick={() => onSelect(TEAM_ID)}>
@@ -264,7 +264,7 @@ function PasswordGate({ onDone }) {
   return (
     <div className="gate">
       <form onSubmit={submit}>
-        <h2>Experts21</h2>
+        <h2>Experts28</h2>
         <p>Enter the app password to talk to your experts.</p>
         <input type="password" autoFocus value={value} onChange={(e) => setValue(e.target.value)} placeholder="App password" />
         {error && <p className="err">{error}</p>}
@@ -275,9 +275,9 @@ function PasswordGate({ onDone }) {
 }
 
 export default function App() {
-  const [selected, setSelected] = usePersisted("experts21.selected", TEAM_ID);
-  const [threads, setThreads] = usePersisted("experts21.threads", {});
-  const [pending, setPending] = usePersisted("experts21.pending", {});
+  const [selected, setSelected] = usePersisted("experts28.selected", TEAM_ID);
+  const [threads, setThreads] = usePersisted("experts28.threads", {});
+  const [pending, setPending] = usePersisted("experts28.pending", {});
   const [server, setServer] = useState(null);
   const [draft, setDraft] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);

@@ -4,8 +4,15 @@ const POLL_MS = 2000;
 const START_TIMEOUT_MS = 60_000; // job never appeared: the background function didn't start
 const MAX_WAIT_MS = 16 * 60_000; // background functions stop after 15 minutes
 
-export const getPassword = () => localStorage.getItem("experts21.password") || "";
-export const setPassword = (p) => localStorage.setItem("experts21.password", p);
+// One-time move of chats and settings saved under the app's old name (experts21.*) to the new keys.
+for (const key of ["password", "selected", "threads", "pending"]) {
+  const old = localStorage.getItem(`experts21.${key}`);
+  if (old !== null && localStorage.getItem(`experts28.${key}`) === null) localStorage.setItem(`experts28.${key}`, old);
+  localStorage.removeItem(`experts21.${key}`);
+}
+
+export const getPassword = () => localStorage.getItem("experts28.password") || "";
+export const setPassword = (p) => localStorage.setItem("experts28.password", p);
 const headers = () => ({ "content-type": "application/json", "x-app-password": getPassword() });
 
 export async function health() {

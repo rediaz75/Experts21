@@ -93,7 +93,7 @@ const library = [
 ].join("\n");
 
 const WEB_NOTE = `# How you are running right now
-You are answering in the Experts21 web chat app, not inside Claude Code. That changes what you can do:
+You are answering in the Experts28 web chat app, not inside Claude Code. That changes what you can do:
 - You have no file, shell, web-search or web-fetch tools. Do not claim to have read a page or run a command.
 - The research library (docs/ and CLAUDE.md) is included above. Your skills and your knowledge folder are included below. Where your instructions tell you to read or glob files, use these copies instead.
 - You cannot write, save or edit files (deliverables/, memory, agents or skills). If the user wants a file, give them the full content to save.
@@ -191,7 +191,7 @@ fs.writeFileSync(
 );
 
 const kb = (s) => `${Math.round(Buffer.byteLength(s) / 1024)} KB`;
-console.log(`Experts21: ${publicAgents.length} agents, ${Object.keys(skills).length} skills, library ${kb(library)} (${libraryFiles.length} files)`);
+console.log(`Experts28: ${publicAgents.length} agents, ${Object.keys(skills).length} skills, library ${kb(library)} (${libraryFiles.length} files)`);
 for (const a of publicAgents) {
   console.log(`  ${a.id.padEnd(36)} ${a.name.padEnd(9)} ${a.modelId.padEnd(18)} prompt ${kb(promptAgents[a.id].system)}  knowledge files: ${a.knowledgeFiles.length}`);
 }

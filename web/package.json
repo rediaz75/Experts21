@@ -1,9 +1,9 @@
 {
-  "name": "experts21-web",
+  "name": "experts28-web",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Web chat for the Experts21 agent team. The Claude API is called only from Netlify Functions.",
+  "description": "Web chat for the Experts28 agent team. The Claude API is called only from Netlify Functions.",
   "engines": {
     "node": ">=20"
   },
