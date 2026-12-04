@@ -47,7 +47,7 @@ You need a GitHub account with access to this repo, a Netlify account (free to c
 2. **Create the Netlify site from GitHub.**
    1. Sign in at [app.netlify.com](https://app.netlify.com).
    2. Click **Add new project** (or **Add new site**), then **Import an existing project**, then **GitHub**.
-   3. Authorize Netlify if asked, then pick the `experts21` repository.
+   3. Authorize Netlify if asked, then pick the `Experts28` repository.
 3. **Leave the build settings as they are.** Netlify reads them from `netlify.toml` at the repo root:
    base directory `web`, build command `npm run build`, publish directory `dist`, functions directory `netlify/functions`.
    If the form shows other values, leave them empty, because `netlify.toml` takes precedence.
